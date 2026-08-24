@@ -1,0 +1,6629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>QualiPão | Controle de Qualidade</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root{
+    --primary:#d94b2b;
+    --primary-dark:#b93820;
+    --primary-light:#fff1ec;
+
+    --dark:#18232d;
+    --text:#29343e;
+    --muted:#7c8791;
+
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --border:#e5e9ed;
+
+    --success:#16885b;
+    --success-bg:#eaf8f1;
+
+    --warning:#c98812;
+    --warning-bg:#fff7e6;
+
+    --danger:#cf3f45;
+    --danger-bg:#fff0f0;
+
+    --blue:#3478d4;
+    --blue-bg:#edf5ff;
+
+    --shadow:0 8px 28px rgba(24,35,45,.06);
+    --shadow-lg:0 20px 60px rgba(24,35,45,.12);
+
+    --radius:16px;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+.login-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(217,75,43,.16),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f5f7f9
+        );
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:26px;
+
+    padding:42px;
+
+    box-shadow:var(--shadow-lg);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:46px;
+    height:46px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        #f07855
+    );
+
+    color:#fff;
+
+    font-size:22px;
+
+    box-shadow:
+        0 8px 20px rgba(217,75,43,.22);
+}
+
+.logo-text{
+    font-size:21px;
+    font-weight:800;
+    color:var(--dark);
+}
+
+.logo-text span{
+    color:var(--primary);
+}
+
+.login-title{
+    margin-top:38px;
+}
+
+.login-title h1{
+    font-size:28px;
+    letter-spacing:-.7px;
+}
+
+.login-title p{
+    margin-top:8px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* =====================================================
+FORMS
+===================================================== */
+
+.form-group{
+    margin-top:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+
+    font-size:11px;
+    font-weight:800;
+
+    color:#49545e;
+}
+
+.input,
+.select,
+.textarea{
+    width:100%;
+
+    border:1px solid var(--border);
+
+    background:#fff;
+
+    border-radius:11px;
+
+    outline:none;
+
+    transition:.2s;
+}
+
+.input,
+.select{
+    height:46px;
+    padding:0 13px;
+}
+
+.textarea{
+    padding:13px;
+    min-height:100px;
+    resize:vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus{
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(217,75,43,.07);
+}
+
+/* =====================================================
+BUTTONS
+===================================================== */
+
+.btn{
+    border:0;
+    border-radius:10px;
+
+    font-weight:700;
+
+    transition:.2s;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-outline{
+    background:#fff;
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.btn-danger{
+    background:var(--danger-bg);
+    color:var(--danger);
+}
+
+.btn-small{
+    padding:9px 13px;
+    font-size:11px;
+}
+
+.btn-medium{
+    padding:11px 16px;
+    font-size:12px;
+}
+
+.btn-full{
+    width:100%;
+    height:49px;
+    margin-top:22px;
+}
+
+/* =====================================================
+APP
+===================================================== */
+
+.app{
+    display:none;
+    min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+
+    left:0;
+    top:0;
+    bottom:0;
+
+    width:250px;
+
+    background:#fff;
+
+    border-right:1px solid var(--border);
+
+    padding:23px 15px;
+
+    z-index:50;
+}
+
+.sidebar .logo{
+    padding:0 10px 25px;
+}
+
+.menu-title{
+    margin:21px 10px 8px;
+
+    color:#a1a9b0;
+
+    font-size:9px;
+    font-weight:800;
+
+    letter-spacing:1.2px;
+
+    text-transform:uppercase;
+}
+
+.menu-item{
+    width:100%;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+
+    gap:11px;
+
+    border:0;
+
+    background:transparent;
+
+    color:#68737d;
+
+    border-radius:10px;
+
+    padding:0 12px;
+
+    margin-bottom:4px;
+
+    font-size:12px;
+    font-weight:650;
+
+    text-align:left;
+}
+
+.menu-item:hover{
+    background:#f7f8f9;
+    color:var(--dark);
+}
+
+.menu-item.active{
+    background:var(--primary-light);
+    color:var(--primary);
+}
+
+.menu-icon{
+    width:19px;
+    text-align:center;
+    font-size:15px;
+}
+
+.sidebar-bottom{
+    position:absolute;
+
+    left:15px;
+    right:15px;
+    bottom:18px;
+}
+
+.user-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:#f7f8fa;
+
+    border-radius:13px;
+
+    padding:11px;
+}
+
+.avatar{
+    width:36px;
+    height:36px;
+
+    border-radius:10px;
+
+    background:var(--dark);
+
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:11px;
+    font-weight:800;
+}
+
+.user-mini strong{
+    display:block;
+    font-size:11px;
+}
+
+.user-mini span{
+    display:block;
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+/* =====================================================
+MAIN
+===================================================== */
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:70px;
+
+    position:sticky;
+    top:0;
+
+    z-index:30;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 32px;
+
+    background:rgba(255,255,255,.96);
+
+    backdrop-filter:blur(10px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.page-title{
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-.2px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.notification{
+    width:38px;
+    height:38px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    position:relative;
+}
+
+.notification::after{
+    content:"";
+
+    position:absolute;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    top:7px;
+    right:7px;
+
+    border:2px solid #fff;
+}
+
+.content{
+    max-width:1500px;
+
+    margin:auto;
+
+    padding:30px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* =====================================================
+WELCOME
+===================================================== */
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:24px;
+}
+
+.welcome h1{
+    font-size:26px;
+    letter-spacing:-.8px;
+}
+
+.welcome p{
+    margin-top:6px;
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+/* =====================================================
+CARDS
+===================================================== */
+
+.card{
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+}
+
+.card-header{
+    padding:18px 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    border-bottom:1px solid var(--border);
+}
+
+.card-header h3{
+    font-size:13px;
+    font-weight:800;
+}
+
+.card-header span{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.card-body{
+    padding:20px;
+}
+
+/* =====================================================
+STATS
+===================================================== */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:16px;
+}
+
+.stat-card{
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    padding:19px;
+
+    box-shadow:var(--shadow);
+}
+
+.stat-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.stat-label{
+    color:var(--muted);
+
+    font-size:10px;
+    font-weight:650;
+}
+
+.stat-icon{
+    width:38px;
+    height:38px;
+
+    border-radius:11px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--primary-light);
+
+    font-size:17px;
+}
+
+.stat-number{
+    margin-top:16px;
+
+    font-size:27px;
+    font-weight:800;
+
+    letter-spacing:-1px;
+}
+
+.stat-change{
+    margin-top:7px;
+
+    color:var(--success);
+
+    font-size:9px;
+    font-weight:800;
+}
+
+/* =====================================================
+DASHBOARD
+===================================================== */
+
+.dashboard-grid{
+    display:grid;
+
+    grid-template-columns:
+        1.35fr .65fr;
+
+    gap:18px;
+
+    margin-top:18px;
+}
+
+.store-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:13px 0;
+
+    border-bottom:1px solid #f0f2f4;
+}
+
+.store-row:last-child{
+    border-bottom:0;
+}
+
+.store-info{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.store-avatar{
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:#f4f5f6;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.store-info strong{
+    display:block;
+    font-size:11px;
+}
+
+.store-info small{
+    display:block;
+
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+.status{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:6px 9px;
+
+    border-radius:7px;
+
+    font-size:8px;
+
+    font-weight:800;
+
+    letter-spacing:.3px;
+}
+
+.status.ok{
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.status.warning{
+    background:var(--warning-bg);
+    color:var(--warning);
+}
+
+.status.danger{
+    background:var(--danger-bg);
+    color:var(--danger);
+}
+
+.status.info{
+    background:var(--blue-bg);
+    color:var(--blue);
+}
+
+.score-circle{
+    width:150px;
+    height:150px;
+
+    margin:8px auto 18px;
+
+    border-radius:50%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff 59%,
+            transparent 60%
+        ),
+        conic-gradient(
+            var(--primary) 0 86%,
+            #edf0f2 86% 100%
+        );
+}
+
+.score-circle strong{
+    font-size:34px;
+    font-weight:800;
+}
+
+.score-circle span{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.score-description{
+    text-align:center;
+
+    color:var(--muted);
+
+    font-size:11px;
+}
+
+/* =====================================================
+UPLOAD
+===================================================== */
+
+.upload-layout{
+    display:grid;
+
+    grid-template-columns:
+        1.15fr .85fr;
+
+    gap:18px;
+}
+
+.photo-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+}
+
+.photo-box{
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    padding:13px;
+
+    background:#fafbfc;
+}
+
+.photo-box-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:10px;
+}
+
+.photo-box-header strong{
+    font-size:11px;
+}
+
+.photo-box-header span{
+    font-size:9px;
+    color:var(--muted);
+}
+
+.upload-zone{
+    min-height:210px;
+
+    border:2px dashed #dfe4e8;
+
+    border-radius:13px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:#fff;
+
+    transition:.2s;
+
+    overflow:hidden;
+}
+
+.upload-zone:hover{
+    border-color:var(--primary);
+
+    background:#fff9f7;
+}
+
+.upload-icon{
+    width:48px;
+    height:48px;
+
+    border-radius:14px;
+
+    background:var(--primary-light);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+}
+
+.upload-zone h3{
+    margin-top:12px;
+
+    font-size:12px;
+}
+
+.upload-zone p{
+    max-width:210px;
+
+    margin-top:5px;
+
+    color:var(--muted);
+
+    font-size:9px;
+
+    line-height:1.5;
+}
+
+.upload-buttons{
+    display:flex;
+    gap:7px;
+
+    margin-top:12px;
+}
+
+.hidden-input{
+    display:none;
+}
+
+.preview{
+    width:100%;
+    height:210px;
+
+    position:relative;
+
+    display:none;
+}
+
+.preview img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.preview-remove{
+    position:absolute;
+
+    right:8px;
+    top:8px;
+
+    width:28px;
+    height:28px;
+
+    border:0;
+
+    border-radius:8px;
+
+    background:rgba(0,0,0,.65);
+
+    color:#fff;
+}
+
+/* =====================================================
+AUDIT
+===================================================== */
+
+.audit-summary{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+
+    margin-bottom:18px;
+}
+
+.summary-box{
+    padding:14px;
+
+    background:#fafbfc;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+}
+
+.summary-box span{
+    display:block;
+
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+.summary-box strong{
+    display:block;
+
+    margin-top:5px;
+
+    font-size:12px;
+}
+
+/* =====================================================
+RESULT
+===================================================== */
+
+.result-top{
+    display:grid;
+
+    grid-template-columns:220px 1fr;
+
+    gap:28px;
+
+    align-items:center;
+}
+
+.big-score{
+    text-align:center;
+}
+
+.big-score-number{
+    font-size:65px;
+
+    font-weight:800;
+
+    color:var(--primary);
+
+    line-height:1;
+}
+
+.big-score-label{
+    margin-top:7px;
+
+    color:var(--muted);
+
+    font-size:9px;
+    font-weight:800;
+}
+
+.score-message{
+    margin-top:11px;
+}
+
+.criteria-list{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.criteria-row{
+    display:grid;
+
+    grid-template-columns:
+        185px 1fr 70px;
+
+    gap:12px;
+
+    align-items:center;
+}
+
+.criteria-name{
+    font-size:11px;
+    font-weight:750;
+}
+
+.criteria-name small{
+    display:block;
+
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:8px;
+
+    font-weight:500;
+}
+
+.progress{
+    height:7px;
+
+    background:#edf0f2;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.progress div{
+    height:100%;
+
+    background:var(--primary);
+
+    border-radius:20px;
+}
+
+.criteria-score{
+    text-align:right;
+
+    font-size:10px;
+
+    font-weight:800;
+}
+
+/* =====================================================
+REPORT
+===================================================== */
+
+.report-grid{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:16px;
+
+    margin-top:18px;
+}
+
+.report-block{
+    padding:19px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    box-shadow:var(--shadow);
+}
+
+.report-block h3{
+    font-size:12px;
+    margin-bottom:13px;
+}
+
+.report-block p,
+.report-list li{
+    color:#5c6670;
+
+    font-size:10px;
+
+    line-height:1.7;
+}
+
+.report-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.report-list li{
+    list-style:none;
+
+    padding-left:15px;
+
+    position:relative;
+}
+
+.report-list li::before{
+    content:"";
+
+    position:absolute;
+
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    left:0;
+    top:7px;
+
+    background:var(--primary);
+}
+
+.report-positive{
+    border-left:4px solid var(--success);
+}
+
+.report-warning{
+    border-left:4px solid var(--warning);
+}
+
+.report-diagnostic{
+    border-left:4px solid var(--blue);
+}
+
+/* =====================================================
+PHOTO REPORT
+===================================================== */
+
+.report-photo-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+}
+
+.report-photo{
+    border-radius:13px;
+
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+    background:#f7f8f9;
+}
+
+.report-photo img{
+    width:100%;
+    height:260px;
+
+    display:block;
+
+    object-fit:cover;
+}
+
+.report-photo-caption{
+    padding:10px;
+
+    font-size:10px;
+    font-weight:700;
+}
+
+/* =====================================================
+STORES
+===================================================== */
+
+.stores-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:16px;
+}
+
+.store-card{
+    padding:18px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    box-shadow:var(--shadow);
+}
+
+.store-card-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.store-big-icon{
+    width:48px;
+    height:48px;
+
+    border-radius:13px;
+
+    background:var(--primary-light);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--primary);
+
+    font-size:20px;
+}
+
+.store-card h3{
+    margin-top:15px;
+
+    font-size:13px;
+}
+
+.store-card p{
+    margin-top:4px;
+
+    color:var(--muted);
+
+    font-size:10px;
+}
+
+.store-card-footer{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:17px;
+
+    padding-top:13px;
+
+    border-top:1px solid #f0f2f4;
+}
+
+.store-score{
+    margin-top:3px;
+
+    font-size:19px;
+    font-weight:800;
+
+    color:var(--primary);
+}
+
+/* =====================================================
+RESPONSIBLES
+===================================================== */
+
+.responsible-list{
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.responsible{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:13px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:#fafbfc;
+}
+
+.responsible-main{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.responsible-avatar{
+    width:35px;
+    height:35px;
+
+    border-radius:10px;
+
+    background:var(--dark);
+
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:10px;
+    font-weight:800;
+}
+
+.responsible strong{
+    display:block;
+    font-size:10px;
+}
+
+.responsible small{
+    display:block;
+
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:8px;
+}
+
+/* =====================================================
+TABLE
+===================================================== */
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    padding:13px 15px;
+
+    background:#fafbfc;
+
+    color:#89939c;
+
+    font-size:8px;
+
+    text-align:left;
+
+    text-transform:uppercase;
+}
+
+td{
+    padding:14px 15px;
+
+    border-top:1px solid #f0f2f4;
+
+    font-size:10px;
+}
+
+.score-pill{
+    display:inline-flex;
+
+    padding:5px 8px;
+
+    border-radius:7px;
+
+    background:var(--success-bg);
+
+    color:var(--success);
+
+    font-weight:800;
+}
+
+/* =====================================================
+CALIBRATION
+===================================================== */
+
+.calibration-card{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:18px;
+}
+
+.calibration-metric{
+    padding:18px;
+
+    background:#fafbfc;
+
+    border:1px solid var(--border);
+
+    border-radius:13px;
+}
+
+.calibration-metric span{
+    display:block;
+
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+.calibration-metric strong{
+    display:block;
+
+    margin-top:6px;
+
+    font-size:23px;
+}
+
+.calibration-status{
+    margin-top:12px;
+}
+
+/* =====================================================
+RANKING
+===================================================== */
+
+.ranking-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.ranking-item{
+    display:grid;
+
+    grid-template-columns:
+        45px 1fr 80px;
+
+    align-items:center;
+
+    padding:15px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:#fff;
+}
+
+.rank{
+    font-size:17px;
+
+    font-weight:800;
+
+    color:#a0a8af;
+}
+
+.rank-info strong{
+    display:block;
+    font-size:11px;
+}
+
+.rank-info small{
+    display:block;
+
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:8px;
+}
+
+.rank-score{
+    text-align:right;
+
+    color:var(--primary);
+
+    font-weight:800;
+
+    font-size:13px;
+}
+
+/* =====================================================
+MODAL
+===================================================== */
+
+.modal-overlay{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(16,24,31,.55);
+
+    backdrop-filter:blur(4px);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:200;
+}
+
+.modal-overlay.show{
+    display:flex;
+}
+
+.modal{
+    width:100%;
+    max-width:500px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    box-shadow:0 30px 90px rgba(0,0,0,.22);
+
+    overflow:hidden;
+}
+
+.modal-header{
+    padding:19px 21px;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+}
+
+.modal-header h3{
+    font-size:14px;
+}
+
+.modal-close{
+    width:31px;
+    height:31px;
+
+    border:0;
+
+    background:#f4f5f6;
+
+    border-radius:8px;
+}
+
+.modal-body{
+    padding:21px;
+}
+
+.modal-footer{
+    padding:15px 21px;
+
+    display:flex;
+    justify-content:flex-end;
+
+    gap:9px;
+
+    border-top:1px solid var(--border);
+}
+
+/* =====================================================
+TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+
+    right:22px;
+    bottom:22px;
+
+    z-index:500;
+
+    padding:13px 17px;
+
+    background:var(--dark);
+
+    color:#fff;
+
+    border-radius:10px;
+
+    font-size:10px;
+    font-weight:700;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.18);
+
+    transform:translateY(100px);
+
+    opacity:0;
+
+    transition:.3s;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* =====================================================
+MOBILE
+===================================================== */
+
+.mobile-nav{
+    display:none;
+}
+
+@media(max-width:1050px){
+
+    .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .dashboard-grid,
+    .upload-layout{
+        grid-template-columns:1fr;
+    }
+
+    .stores-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:720px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .main{
+        margin-left:0;
+
+        padding-bottom:70px;
+    }
+
+    .topbar{
+        height:62px;
+
+        padding:0 15px;
+    }
+
+    .content{
+        padding:20px 14px;
+    }
+
+    .welcome{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .welcome h1{
+        font-size:22px;
+    }
+
+    .stats{
+        grid-template-columns:
+            1fr 1fr;
+
+        gap:9px;
+    }
+
+    .stat-card{
+        padding:14px;
+    }
+
+    .stat-number{
+        font-size:22px;
+    }
+
+    .photo-grid,
+    .report-photo-grid,
+    .report-grid,
+    .calibration-card{
+        grid-template-columns:1fr;
+    }
+
+    .result-top{
+        grid-template-columns:1fr;
+    }
+
+    .criteria-row{
+        grid-template-columns:
+            105px 1fr 50px;
+    }
+
+    .stores-grid{
+        grid-template-columns:1fr;
+    }
+
+    .audit-summary{
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .mobile-nav{
+        position:fixed;
+
+        display:flex;
+
+        left:0;
+        right:0;
+        bottom:0;
+
+        height:66px;
+
+        background:#fff;
+
+        border-top:1px solid var(--border);
+
+        z-index:100;
+
+        align-items:center;
+        justify-content:space-around;
+    }
+
+    .mobile-nav button{
+        border:0;
+
+        background:transparent;
+
+        color:#8b949c;
+
+        font-size:8px;
+        font-weight:700;
+    }
+
+    .mobile-nav button div{
+        font-size:17px;
+        margin-bottom:3px;
+    }
+
+    .mobile-nav button.active{
+        color:var(--primary);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+LOGIN
+===================================================== -->
+
+<section class="login-screen" id="loginScreen">
+
+<div class="login-card">
+
+<div class="logo">
+
+<div class="logo-icon">🥖</div>
+
+<div class="logo-text">
+Quali<span>Pão</span>
+</div>
+
+</div>
+
+<div class="login-title">
+
+<h1>Bem-vindo de volta</h1>
+
+<p>
+Controle de qualidade e auditoria visual
+das unidades.
+</p>
+
+</div>
+
+<div class="form-group">
+
+<label>USUÁRIO</label>
+
+<input
+class="input"
+id="username"
+value="admin"
+placeholder="Usuário"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>SENHA</label>
+
+<input
+class="input"
+id="password"
+type="password"
+value="1234"
+placeholder="Senha"
+>
+
+</div>
+
+<button
+class="btn btn-primary btn-full"
+onclick="login()"
+>
+Entrar no sistema
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+APP
+===================================================== -->
+
+<div class="app" id="app">
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<div class="logo-icon">🥖</div>
+
+<div class="logo-text">
+Quali<span>Pão</span>
+</div>
+
+</div>
+
+<div class="menu-title">
+Principal
+</div>
+
+<button
+class="menu-item active"
+onclick="showPage('dashboard',this)"
+>
+<span class="menu-icon">⌂</span>
+Dashboard
+</button>
+
+<button
+class="menu-item"
+onclick="showPage('audit',this)"
+>
+<span class="menu-icon">＋</span>
+Nova auditoria
+</button>
+
+<button
+class="menu-item"
+onclick="showPage('history',this)"
+>
+<span class="menu-icon">◷</span>
+Histórico
+</button>
+
+<div class="menu-title">
+Gestão
+</div>
+
+<button
+class="menu-item"
+onclick="showPage('stores',this)"
+>
+<span class="menu-icon">▣</span>
+Lojas
+</button>
+
+<button
+class="menu-item"
+onclick="showPage('ranking',this)"
+>
+<span class="menu-icon">★</span>
+Benchmarking
+</button>
+
+<button
+class="menu-item"
+onclick="showPage('calibration',this)"
+>
+<span class="menu-icon">◎</span>
+Calibração IA
+</button>
+
+<button
+class="menu-item"
+onclick="showPage('criteria',this)"
+>
+<span class="menu-icon">✓</span>
+Critérios
+</button>
+
+<button
+class="menu-item"
+onclick="showPage('admin',this)"
+>
+<span class="menu-icon">⚙</span>
+Administração
+</button>
+
+<div class="sidebar-bottom">
+
+<div class="user-mini">
+
+<div class="avatar">
+JH
+</div>
+
+<div>
+
+<strong>Jonas</strong>
+
+<span>Administrador</span>
+
+</div>
+
+</div>
+
+</div>
+
+</aside>
+
+
+<main class="main">
+
+<header class="topbar">
+
+<div
+class="page-title"
+id="pageTitle"
+>
+Dashboard
+</div>
+
+<div class="top-actions">
+
+<button
+class="notification"
+onclick="toast('Nenhuma nova notificação.')"
+>
+🔔
+</button>
+
+<div class="avatar">
+JH
+</div>
+
+</div>
+
+</header>
+
+
+<div class="content">
+
+
+<!-- =====================================================
+DASHBOARD
+===================================================== -->
+
+<section
+class="page active"
+id="dashboard"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Bom dia, Jonas 👋</h1>
+
+<p>
+Monitoramento da qualidade das unidades.
+</p>
+
+</div>
+
+<span class="status info">
+19 AGO 2026
+</span>
+
+</div>
+
+
+<div class="stats">
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label">
+Unidades
+</span>
+
+<div class="stat-icon">
+🏪
+</div>
+
+</div>
+
+<div
+class="stat-number"
+id="statStores"
+>
+24
+</div>
+
+<div class="stat-change">
+Unidades cadastradas
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label">
+Auditorias
+</span>
+
+<div class="stat-icon">
+📋
+</div>
+
+</div>
+
+<div
+class="stat-number"
+id="statAudits"
+>
+0
+</div>
+
+<div class="stat-change">
+Total realizado
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label">
+Nota média
+</span>
+
+<div class="stat-icon">
+⭐
+</div>
+
+</div>
+
+<div
+class="stat-number"
+id="statAverage"
+>
+—
+</div>
+
+<div class="stat-change">
+Desempenho geral
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<span class="stat-label">
+Pendências
+</span>
+
+<div class="stat-icon">
+⚠️
+</div>
+
+</div>
+
+<div
+class="stat-number"
+id="statPending"
+>
+0
+</div>
+
+<div
+class="stat-change"
+style="color:var(--warning)"
+>
+Auditorias incompletas
+</div>
+
+</div>
+
+</div>
+
+
+<div class="dashboard-grid">
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Status das unidades
+</h3>
+
+<span>
+Hoje
+</span>
+
+</div>
+
+<div
+class="card-body"
+id="dashboardStores"
+>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Nota geral
+</h3>
+
+<span>
+Atualizada
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div class="score-circle">
+
+<strong id="dashboardScore">
+—
+</strong>
+
+<span>/ 10</span>
+
+</div>
+
+<div
+class="score-description"
+id="dashboardDescription"
+>
+Nenhuma auditoria realizada
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+NOVA AUDITORIA
+===================================================== -->
+
+<section
+class="page"
+id="audit"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Nova auditoria</h1>
+
+<p>
+Registre as duas imagens da avaliação diária.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="upload-layout">
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Imagens da auditoria
+</h3>
+
+<span>
+2 imagens
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div class="photo-grid">
+
+
+<!-- MANHÃ -->
+
+<div class="photo-box">
+
+<div class="photo-box-header">
+
+<strong>📷 Foto da manhã</strong>
+
+<span>Obrigatória</span>
+
+</div>
+
+<div
+class="upload-zone"
+id="zoneMorning"
+>
+
+<div
+class="preview"
+id="previewMorning"
+>
+
+<img
+id="imgMorning"
+alt="Foto da manhã"
+>
+
+<button
+class="preview-remove"
+onclick="removePhoto('morning')"
+>
+×
+</button>
+
+</div>
+
+<div id="uploadMorningContent">
+
+<div class="upload-icon">
+☀️
+</div>
+
+<h3>
+Adicionar foto
+</h3>
+
+<p>
+Use a câmera ou selecione uma imagem.
+</p>
+
+<div class="upload-buttons">
+
+<button
+class="btn btn-primary btn-small"
+onclick="openCamera('morning')"
+>
+📷 Câmera
+</button>
+
+<button
+class="btn btn-outline btn-small"
+onclick="openGallery('morning')"
+>
+🖼️ Galeria
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<input
+type="file"
+id="cameraMorning"
+class="hidden-input"
+accept="image/*"
+capture="environment"
+onchange="handlePhoto(this,'morning')"
+>
+
+<input
+type="file"
+id="galleryMorning"
+class="hidden-input"
+accept="image/*"
+onchange="handlePhoto(this,'morning')"
+>
+
+</div>
+
+
+<!-- TARDE -->
+
+<div class="photo-box">
+
+<div class="photo-box-header">
+
+<strong>📷 Foto da tarde</strong>
+
+<span>Obrigatória</span>
+
+</div>
+
+<div
+class="upload-zone"
+id="zoneAfternoon"
+>
+
+<div
+class="preview"
+id="previewAfternoon"
+>
+
+<img
+id="imgAfternoon"
+alt="Foto da tarde"
+>
+
+<button
+class="preview-remove"
+onclick="removePhoto('afternoon')"
+>
+×
+</button>
+
+</div>
+
+<div id="uploadAfternoonContent">
+
+<div class="upload-icon">
+🌤️
+</div>
+
+<h3>
+Adicionar foto
+</h3>
+
+<p>
+Use a câmera ou selecione uma imagem.
+</p>
+
+<div class="upload-buttons">
+
+<button
+class="btn btn-primary btn-small"
+onclick="openCamera('afternoon')"
+>
+📷 Câmera
+</button>
+
+<button
+class="btn btn-outline btn-small"
+onclick="openGallery('afternoon')"
+>
+🖼️ Galeria
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<input
+type="file"
+id="cameraAfternoon"
+class="hidden-input"
+accept="image/*"
+capture="environment"
+onchange="handlePhoto(this,'afternoon')"
+>
+
+<input
+type="file"
+id="galleryAfternoon"
+class="hidden-input"
+accept="image/*"
+onchange="handlePhoto(this,'afternoon')"
+>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- DADOS -->
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Dados da auditoria
+</h3>
+
+<span>
+Obrigatório
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div
+class="form-group"
+style="margin-top:0"
+>
+
+<label>LOJA</label>
+
+<select
+class="select"
+id="auditStore"
+>
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>PRODUTO</label>
+
+<select
+class="select"
+id="auditProduct"
+>
+
+<option>Pão francês</option>
+<option>Pão de forma</option>
+<option>Pão integral</option>
+<option>Brioche</option>
+<option>Pão de queijo</option>
+<option>Pizza</option>
+<option>Mandioquinha</option>
+<option>Folhado</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>DATA</label>
+
+<input
+class="input"
+type="date"
+id="auditDate"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>OBSERVAÇÃO</label>
+
+<textarea
+class="textarea"
+id="auditObservation"
+placeholder="Observações adicionais..."
+></textarea>
+
+</div>
+
+
+<div
+style="
+margin-top:17px;
+padding:13px;
+background:var(--blue-bg);
+border-radius:11px;
+font-size:9px;
+line-height:1.6;
+color:#53719a;
+"
+>
+
+<strong>
+Calibração ativa
+</strong>
+
+<br>
+
+A avaliação será realizada utilizando
+os parâmetros atualmente configurados
+na calibração do QualiPão.
+
+</div>
+
+
+<button
+class="btn btn-primary btn-full"
+onclick="runAudit()"
+>
+🤖 Avaliar auditoria
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+RESULTADO
+===================================================== -->
+
+<section
+class="page"
+id="evaluation"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Resultado da auditoria</h1>
+
+<p id="evaluationSubtitle">
+Avaliação concluída.
+</p>
+
+</div>
+
+<span
+class="status ok"
+id="evaluationStatus"
+>
+CONCLUÍDA
+</span>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3 id="evaluationTitle">
+Auditoria
+</h3>
+
+<span id="evaluationDate">
+—
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div class="audit-summary">
+
+<div class="summary-box">
+
+<span>LOJA</span>
+
+<strong id="resultStore">
+—
+</strong>
+
+</div>
+
+<div class="summary-box">
+
+<span>PRODUTO</span>
+
+<strong id="resultProduct">
+—
+</strong>
+
+</div>
+
+<div class="summary-box">
+
+<span>DATA</span>
+
+<strong id="resultDate">
+—
+</strong>
+
+</div>
+
+<div class="summary-box">
+
+<span>ID</span>
+
+<strong id="resultId">
+—
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="result-top">
+
+<div class="big-score">
+
+<div
+class="big-score-number"
+id="resultScore"
+>
+—
+</div>
+
+<div class="big-score-label">
+NOTA FINAL / 10
+</div>
+
+<div class="score-message">
+
+<span
+class="status ok"
+id="scoreStatus"
+>
+—
+</span>
+
+</div>
+
+</div>
+
+
+<div
+class="criteria-list"
+id="criteriaResult"
+>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOTOS -->
+
+<div
+class="card"
+style="margin-top:18px"
+>
+
+<div class="card-header">
+
+<h3>
+Evidências fotográficas
+</h3>
+
+<span>
+2 imagens
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div
+class="report-photo-grid"
+id="resultPhotos"
+>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- RELATÓRIO -->
+
+<div
+class="report-grid"
+id="reportContent"
+>
+
+<div class="report-block report-warning">
+
+<h3>
+⚠️ Principais não conformidades
+</h3>
+
+<ul
+class="report-list"
+id="nonConformities"
+>
+</ul>
+
+</div>
+
+
+<div class="report-block report-positive">
+
+<h3>
+✓ Pontos positivos
+</h3>
+
+<ul
+class="report-list"
+id="positivePoints"
+>
+</ul>
+
+</div>
+
+
+<div class="report-block report-diagnostic">
+
+<h3>
+🔎 Diagnóstico técnico
+</h3>
+
+<p id="technicalDiagnosis">
+—
+</p>
+
+</div>
+
+
+<div class="report-block">
+
+<h3>
+🛠 Recomendações
+</h3>
+
+<ul
+class="report-list"
+id="recommendations"
+>
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- AÇÕES -->
+
+<div
+class="card"
+style="margin-top:18px"
+>
+
+<div class="card-body">
+
+<div
+style="
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+"
+>
+
+<button
+class="btn btn-outline btn-medium"
+onclick="viewReport()"
+>
+👁 Visualizar relatório
+</button>
+
+<button
+class="btn btn-outline btn-medium"
+onclick="downloadPDF()"
+>
+📄 Baixar PDF
+</button>
+
+<button
+class="btn btn-primary btn-medium"
+onclick="openSendModal()"
+id="sendReportButton"
+>
+📧 Enviar por e-mail
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+HISTÓRICO
+===================================================== -->
+
+<section
+class="page"
+id="history"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Histórico</h1>
+
+<p>
+Auditorias e relatórios realizados.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Data</th>
+<th>Loja</th>
+<th>Produto</th>
+<th>Nota</th>
+<th>Envio</th>
+<th>Ação</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="historyBody"
+>
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+LOJAS
+===================================================== -->
+
+<section
+class="page"
+id="stores"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Lojas</h1>
+
+<p>
+Unidades e responsáveis pelos relatórios.
+</p>
+
+</div>
+
+<button
+class="btn btn-primary btn-medium"
+onclick="openStoreModal()"
+>
+＋ Nova loja
+</button>
+
+</div>
+
+
+<div
+class="stores-grid"
+id="storesGrid"
+>
+</div>
+
+</section>
+
+
+<!-- =====================================================
+RANKING
+===================================================== -->
+
+<section
+class="page"
+id="ranking"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Benchmarking</h1>
+
+<p>
+Comparativo de desempenho das unidades.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Ranking das unidades
+</h3>
+
+<span>
+Média das auditorias
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div
+class="ranking-list"
+id="rankingList"
+>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+CALIBRAÇÃO
+===================================================== -->
+
+<section
+class="page"
+id="calibration"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Calibração da IA</h1>
+
+<p>
+Controle diário da consistência das avaliações.
+</p>
+
+</div>
+
+<span class="status ok">
+MODELO CALIBRADO
+</span>
+
+</div>
+
+
+<div class="calibration-card">
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Controle de desempenho
+</h3>
+
+<span>
+Hoje
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div class="calibration-metric">
+
+<span>
+DESVIO MÉDIO
+</span>
+
+<strong id="calibrationDeviation">
+0,00
+</strong>
+
+</div>
+
+<div class="calibration-metric calibration-status">
+
+<span>
+ÚLTIMA CALIBRAÇÃO
+</span>
+
+<strong id="calibrationDate">
+19/08/2026
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Parâmetros
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div class="form-group" style="margin-top:0">
+
+<label>
+NOTA MÍNIMA ADEQUADA
+</label>
+
+<input
+class="input"
+id="minimumScore"
+value="8,0"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+AJUSTE DE CALIBRAÇÃO
+</label>
+
+<input
+class="input"
+id="calibrationAdjustment"
+value="0,0"
+>
+
+</div>
+
+
+<button
+class="btn btn-primary btn-full"
+onclick="saveCalibration()"
+>
+Salvar calibração
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+CRITÉRIOS
+===================================================== -->
+
+<section
+class="page"
+id="criteria"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Metodologia</h1>
+
+<p>
+Critérios utilizados na avaliação visual.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Matriz de avaliação
+</h3>
+
+<span>
+10 pontos
+</span>
+
+</div>
+
+<div class="card-body">
+
+<div class="audit-criteria">
+
+<div class="summary-box">
+<span>01 • UNIFORMIDADE</span>
+<strong>2,0 pontos</strong>
+</div>
+
+<div class="summary-box">
+<span>02 • COR E FORNEAMENTO</span>
+<strong>2,0 pontos</strong>
+</div>
+
+<div class="summary-box">
+<span>03 • VOLUME</span>
+<strong>2,0 pontos</strong>
+</div>
+
+<div class="summary-box">
+<span>04 • ORGANIZAÇÃO</span>
+<strong>1,0 ponto</strong>
+</div>
+
+<div class="summary-box">
+<span>05 • APARÊNCIA</span>
+<strong>1,5 ponto</strong>
+</div>
+
+<div class="summary-box">
+<span>06 • DEFEITOS VISÍVEIS</span>
+<strong>1,5 ponto</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ADMIN
+===================================================== -->
+
+<section
+class="page"
+id="admin"
+>
+
+<div class="welcome">
+
+<div>
+
+<h1>Administração</h1>
+
+<p>
+Configurações gerais do QualiPão.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="dashboard-grid">
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+Configurações
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div class="form-group" style="margin-top:0">
+
+<label>
+NOTA MÍNIMA
+</label>
+
+<input
+class="input"
+value="8,0"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>
+ENVIO AUTOMÁTICO
+</label>
+
+<select class="select">
+
+<option>
+Preparado — desativado
+</option>
+
+<option>
+Ativado futuramente
+</option>
+
+</select>
+
+</div>
+
+<button
+class="btn btn-primary btn-full"
+onclick="toast('Configurações salvas.')"
+>
+Salvar configurações
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3>
+API de envio
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div
+style="
+padding:14px;
+background:var(--blue-bg);
+border-radius:12px;
+font-size:10px;
+line-height:1.7;
+color:#53719a;
+"
+>
+
+<strong>
+Modo seguro
+</strong>
+
+<br><br>
+
+Nenhuma senha, SMTP ou chave de API
+é armazenada neste frontend.
+
+<br><br>
+
+O envio real deverá utilizar um
+backend seguro.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =====================================================
+MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+<button
+class="active"
+onclick="mobileNavigate('dashboard',this)"
+>
+<div>⌂</div>
+Início
+</button>
+
+<button
+onclick="mobileNavigate('audit',this)"
+>
+<div>＋</div>
+Auditar
+</button>
+
+<button
+onclick="mobileNavigate('history',this)"
+>
+<div>◷</div>
+Histórico
+</button>
+
+<button
+onclick="mobileNavigate('stores',this)"
+>
+<div>▣</div>
+Lojas
+</button>
+
+<button
+onclick="mobileNavigate('ranking',this)"
+>
+<div>★</div>
+Ranking
+</button>
+
+</nav>
+
+</div>
+
+
+<!-- =====================================================
+SEND MODAL
+===================================================== -->
+
+<div
+class="modal-overlay"
+id="sendModal"
+>
+
+<div class="modal">
+
+<div class="modal-header">
+
+<h3>
+Enviar relatório por e-mail
+</h3>
+
+<button
+class="modal-close"
+onclick="closeModal('sendModal')"
+>
+×
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div
+id="sendModalContent"
+>
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-outline btn-medium"
+onclick="closeModal('sendModal')"
+>
+Cancelar
+</button>
+
+<button
+class="btn btn-primary btn-medium"
+onclick="sendReport()"
+>
+Enviar relatório
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+STORE MODAL
+===================================================== -->
+
+<div
+class="modal-overlay"
+id="storeModal"
+>
+
+<div class="modal">
+
+<div class="modal-header">
+
+<h3>
+Cadastrar loja
+</h3>
+
+<button
+class="modal-close"
+onclick="closeModal('storeModal')"
+>
+×
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="form-group" style="margin-top:0">
+
+<label>NOME DA LOJA</label>
+
+<input
+class="input"
+id="newStoreName"
+placeholder="Ex.: Unidade Tirol"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>CIDADE / UF</label>
+
+<input
+class="input"
+id="newStoreLocation"
+value="Natal - RN"
+>
+
+</div>
+
+<hr style="
+border:0;
+border-top:1px solid var(--border);
+margin:20px 0;
+">
+
+<strong style="font-size:12px">
+Responsável principal
+</strong>
+
+<div class="form-group">
+
+<label>NOME</label>
+
+<input
+class="input"
+id="newResponsibleName"
+placeholder="Nome do responsável"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>E-MAIL</label>
+
+<input
+class="input"
+id="newResponsibleEmail"
+type="email"
+placeholder="email@empresa.com"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>CARGO / FUNÇÃO</label>
+
+<input
+class="input"
+id="newResponsibleRole"
+placeholder="Gerente de Loja"
+>
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-outline btn-medium"
+onclick="closeModal('storeModal')"
+>
+Cancelar
+</button>
+
+<button
+class="btn btn-primary btn-medium"
+onclick="createStore()"
+>
+Cadastrar loja
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+TOAST
+===================================================== -->
+
+<div
+class="toast"
+id="toast"
+></div>
+
+
+<script>
+
+/* =====================================================
+CONFIGURAÇÃO
+===================================================== */
+
+/*
+    FUTURO BACKEND:
+
+    const API_BASE_URL = "https://seu-backend.com/api";
+
+    O frontend poderá chamar:
+
+    POST /reports/send
+
+    O backend ficará responsável por:
+
+    - gerar/recuperar PDF
+    - validar destinatários
+    - enviar e-mail
+    - registrar envio
+    - utilizar API KEY/SMTP em variável de ambiente
+
+    NUNCA colocar credenciais aqui.
+*/
+
+const API_BASE_URL = "";
+
+
+/* =====================================================
+ESTADO
+===================================================== */
+
+let photos = {
+    morning:null,
+    afternoon:null
+};
+
+let currentAudit = null;
+
+let audits =
+    JSON.parse(
+        localStorage.getItem("qualipao_audits") || "[]"
+    );
+
+let stores =
+    JSON.parse(
+        localStorage.getItem("qualipao_stores") || "null"
+    );
+
+let calibration =
+    JSON.parse(
+        localStorage.getItem("qualipao_calibration") || "null"
+    );
+
+
+/* =====================================================
+DADOS INICIAIS
+===================================================== */
+
+if(!stores){
+
+    stores = [
+
+        {
+            id:"store-tirol",
+            name:"Unidade Tirol",
+            location:"Natal - RN",
+            active:true,
+
+            responsibles:[
+                {
+                    id:"resp-1",
+                    name:"Maria Silva",
+                    email:"maria@email.com",
+                    role:"Gerente de Loja",
+                    active:true
+                },
+                {
+                    id:"resp-2",
+                    name:"João Silva",
+                    email:"joao@email.com",
+                    role:"Supervisor",
+                    active:true
+                }
+            ]
+        },
+
+        {
+            id:"store-petropolis",
+            name:"Unidade Petrópolis",
+            location:"Natal - RN",
+            active:true,
+
+            responsibles:[
+                {
+                    id:"resp-3",
+                    name:"Responsável Petrópolis",
+                    email:"petropolis@email.com",
+                    role:"Gerente",
+                    active:true
+                }
+            ]
+        },
+
+        {
+            id:"store-lagoanova",
+            name:"Unidade Lagoa Nova",
+            location:"Natal - RN",
+            active:true,
+
+            responsibles:[]
+        },
+
+        {
+            id:"store-zonanorte",
+            name:"Unidade Zona Norte",
+            location:"Natal - RN",
+            active:true,
+
+            responsibles:[]
+        }
+
+    ];
+
+    saveStores();
+}
+
+
+if(!calibration){
+
+    calibration = {
+
+        minimumScore:8,
+
+        adjustment:0,
+
+        deviation:0,
+
+        lastCalibration:
+            new Date().toLocaleDateString("pt-BR")
+
+    };
+
+    saveCalibrationData();
+}
+
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+function login(){
+
+    const user =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value.trim();
+
+    if(!user || !password){
+
+        toast("Digite usuário e senha.");
+
+        return;
+
+    }
+
+    document
+        .getElementById("loginScreen")
+        .style.display="none";
+
+    document
+        .getElementById("app")
+        .style.display="block";
+
+    initialize();
+
+    toast("Bem-vindo ao QualiPão.");
+
+}
+
+
+/* =====================================================
+INITIALIZE
+===================================================== */
+
+function initialize(){
+
+    populateStores();
+
+    renderDashboard();
+
+    renderHistory();
+
+    renderStores();
+
+    renderRanking();
+
+    updateCalibrationUI();
+
+    setToday();
+
+}
+
+
+/* =====================================================
+PÁGINAS
+===================================================== */
+
+const pageNames = {
+
+    dashboard:"Dashboard",
+
+    audit:"Nova auditoria",
+
+    evaluation:"Resultado da auditoria",
+
+    history:"Histórico",
+
+    stores:"Lojas",
+
+    ranking:"Benchmarking",
+
+    calibration:"Calibração IA",
+
+    criteria:"Critérios de avaliação",
+
+    admin:"Administração"
+
+};
+
+
+function showPage(pageId,button){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+
+            page.classList.remove("active");
+
+        });
+
+
+    const page =
+        document.getElementById(pageId);
+
+    if(page){
+
+        page.classList.add("active");
+
+    }
+
+
+    document
+        .querySelectorAll(".menu-item")
+        .forEach(item=>{
+
+            item.classList.remove("active");
+
+        });
+
+
+    if(button){
+
+        button.classList.add("active");
+
+    }
+
+
+    document
+        .getElementById("pageTitle")
+        .innerText =
+        pageNames[pageId] || "QualiPão";
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+function mobileNavigate(pageId,button){
+
+    document
+        .querySelectorAll(".mobile-nav button")
+        .forEach(item=>{
+            item.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    showPage(pageId);
+
+}
+
+
+/* =====================================================
+DATA
+===================================================== */
+
+function setToday(){
+
+    const today =
+        new Date();
+
+    const local =
+        new Date(
+            today.getTime()
+            -
+            today.getTimezoneOffset()*60000
+        )
+        .toISOString()
+        .split("T")[0];
+
+    document
+        .getElementById("auditDate")
+        .value=local;
+
+}
+
+
+/* =====================================================
+STORES
+===================================================== */
+
+function saveStores(){
+
+    localStorage.setItem(
+        "qualipao_stores",
+        JSON.stringify(stores)
+    );
+
+}
+
+
+function populateStores(){
+
+    const select =
+        document.getElementById("auditStore");
+
+    if(!select) return;
+
+    select.innerHTML="";
+
+    stores
+        .filter(store=>store.active)
+        .forEach(store=>{
+
+            const option =
+                document.createElement("option");
+
+            option.value=store.id;
+
+            option.textContent=store.name;
+
+            select.appendChild(option);
+
+        });
+
+}
+
+
+function renderStores(){
+
+    const container =
+        document.getElementById("storesGrid");
+
+    if(!container) return;
+
+    container.innerHTML="";
+
+    stores.forEach(store=>{
+
+        const storeAudits =
+            audits.filter(
+                audit =>
+                audit.storeId === store.id
+            );
+
+        const average =
+            storeAudits.length
+            ?
+            (
+                storeAudits.reduce(
+                    (sum,a)=>sum+a.score,
+                    0
+                )
+                /
+                storeAudits.length
+            ).toFixed(1)
+            :
+            "—";
+
+        const responsibles =
+            store.responsibles
+            .filter(r=>r.active)
+            .length;
+
+        const card =
+            document.createElement("div");
+
+        card.className="store-card";
+
+        card.innerHTML=`
+
+            <div class="store-card-top">
+
+                <div class="store-big-icon">
+                    🏪
+                </div>
+
+                <span class="status ${
+                    store.active
+                    ? "ok"
+                    : "danger"
+                }">
+                    ${store.active ? "ATIVA" : "INATIVA"}
+                </span>
+
+            </div>
+
+            <h3>
+                ${escapeHtml(store.name)}
+            </h3>
+
+            <p>
+                ${escapeHtml(store.location)}
+            </p>
+
+            <div style="
+                margin-top:13px;
+                color:var(--muted);
+                font-size:9px;
+            ">
+                ${responsibles} responsável(is) ativo(s)
+            </div>
+
+            <div class="store-card-footer">
+
+                <div>
+
+                    <small style="
+                        color:var(--muted);
+                        font-size:8px;
+                    ">
+                        Nota média
+                    </small>
+
+                    <div class="store-score">
+                        ${average}
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn btn-outline btn-small"
+                    onclick="manageStore('${store.id}')"
+                >
+                    Responsáveis
+                </button>
+
+            </div>
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+function openStoreModal(){
+
+    document
+        .getElementById("storeModal")
+        .classList.add("show");
+
+}
+
+
+function createStore(){
+
+    const name =
+        document
+            .getElementById("newStoreName")
+            .value
+            .trim();
+
+    const location =
+        document
+            .getElementById("newStoreLocation")
+            .value
+            .trim();
+
+    const responsibleName =
+        document
+            .getElementById("newResponsibleName")
+            .value
+            .trim();
+
+    const responsibleEmail =
+        document
+            .getElementById("newResponsibleEmail")
+            .value
+            .trim();
+
+    const responsibleRole =
+        document
+            .getElementById("newResponsibleRole")
+            .value
+            .trim();
+
+
+    if(!name){
+
+        toast("Informe o nome da loja.");
+
+        return;
+
+    }
+
+
+    const newStore = {
+
+        id:
+            "store-"+Date.now(),
+
+        name,
+
+        location:
+            location || "Natal - RN",
+
+        active:true,
+
+        responsibles:[]
+
+    };
+
+
+    if(
+        responsibleName &&
+        responsibleEmail
+    ){
+
+        newStore.responsibles.push({
+
+            id:
+                "resp-"+Date.now(),
+
+            name:
+                responsibleName,
+
+            email:
+                responsibleEmail,
+
+            role:
+                responsibleRole || "Responsável",
+
+            active:true
+
+        });
+
+    }
+
+
+    stores.push(newStore);
+
+    saveStores();
+
+    populateStores();
+
+    renderStores();
+
+    closeModal("storeModal");
+
+    toast("Loja cadastrada com sucesso.");
+
+}
+
+
+function manageStore(storeId){
+
+    const store =
+        stores.find(
+            s=>s.id===storeId
+        );
+
+    if(!store) return;
+
+    const list =
+        store.responsibles
+            .filter(r=>r.active)
+            .map(
+                r =>
+                `${r.name} — ${r.role}\n${r.email}`
+            )
+            .join("\n\n");
+
+    alert(
+        `${store.name}\n\n`+
+        `Responsáveis ativos:\n\n`+
+        (list || "Nenhum responsável cadastrado.")
+    );
+
+}
+
+
+/* =====================================================
+PHOTO
+===================================================== */
+
+function openCamera(type){
+
+    document
+        .getElementById(
+            type==="morning"
+            ? "cameraMorning"
+            : "cameraAfternoon"
+        )
+        .click();
+
+}
+
+
+function openGallery(type){
+
+    document
+        .getElementById(
+            type==="morning"
+            ? "galleryMorning"
+            : "galleryAfternoon"
+        )
+        .click();
+
+}
+
+
+function handlePhoto(input,type){
+
+    if(
+        !input.files ||
+        !input.files[0]
+    ){
+
+        return;
+
+    }
+
+    const file =
+        input.files[0];
+
+    if(
+        !file.type.startsWith("image/")
+    ){
+
+        toast("Selecione uma imagem válida.");
+
+        return;
+
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload=function(e){
+
+        photos[type] = {
+
+            data:e.target.result,
+
+            name:file.name,
+
+            type:file.type
+
+        };
+
+        const preview =
+            document.getElementById(
+                type==="morning"
+                ? "previewMorning"
+                : "previewAfternoon"
+            );
+
+        const image =
+            document.getElementById(
+                type==="morning"
+                ? "imgMorning"
+                : "imgAfternoon"
+            );
+
+        const content =
+            document.getElementById(
+                type==="morning"
+                ? "uploadMorningContent"
+                : "uploadAfternoonContent"
+            );
+
+        image.src=e.target.result;
+
+        preview.style.display="block";
+
+        content.style.display="none";
+
+        toast(
+            type==="morning"
+            ? "Foto da manhã carregada."
+            : "Foto da tarde carregada."
+        );
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+function removePhoto(type){
+
+    photos[type]=null;
+
+    document
+        .getElementById(
+            type==="morning"
+            ? "previewMorning"
+            : "previewAfternoon"
+        )
+        .style.display="none";
+
+    document
+        .getElementById(
+            type==="morning"
+            ? "uploadMorningContent"
+            : "uploadAfternoonContent"
+        )
+        .style.display="block";
+
+}
+
+
+/* =====================================================
+AUDITORIA
+===================================================== */
+
+function runAudit(){
+
+    if(
+        !photos.morning ||
+        !photos.afternoon
+    ){
+
+        toast(
+            "As duas fotografias são obrigatórias."
+        );
+
+        return;
+
+    }
+
+
+    const storeId =
+        document
+            .getElementById("auditStore")
+            .value;
+
+    const product =
+        document
+            .getElementById("auditProduct")
+            .value;
+
+    const date =
+        document
+            .getElementById("auditDate")
+            .value;
+
+    const observation =
+        document
+            .getElementById("auditObservation")
+            .value;
+
+
+    const store =
+        stores.find(
+            s=>s.id===storeId
+        );
+
+
+    if(!store){
+
+        toast("Selecione uma loja.");
+
+        return;
+
+    }
+
+
+    toast(
+        "Processando auditoria visual..."
+    );
+
+
+    setTimeout(()=>{
+
+        /*
+            ATENÇÃO:
+
+            Nesta versão a função de IA é
+            simulada para o frontend.
+
+            Futuramente:
+
+            POST /api/audits/analyze
+
+            enviará as imagens para o backend,
+            que conversará com o modelo de IA.
+
+        */
+
+        const result =
+            generateEvaluation();
+
+
+        const id =
+            generateAuditId();
+
+
+        currentAudit = {
+
+            id,
+
+            storeId,
+
+            storeName:
+                store.name,
+
+            product,
+
+            date,
+
+            createdAt:
+                new Date().toISOString(),
+
+            observation,
+
+            photos:{
+
+                morning:
+                    photos.morning.data,
+
+                afternoon:
+                    photos.afternoon.data
+
+            },
+
+            score:
+                result.score,
+
+            criteria:
+                result.criteria,
+
+            nonConformities:
+                result.nonConformities,
+
+            positivePoints:
+                result.positivePoints,
+
+            diagnosis:
+                result.diagnosis,
+
+            recommendations:
+                result.recommendations,
+
+            sends:[]
+
+        };
+
+
+        audits.unshift(
+            currentAudit
+        );
+
+
+        saveAudits();
+
+        renderEvaluation();
+
+        renderDashboard();
+
+        renderHistory();
+
+        renderStores();
+
+        renderRanking();
+
+
+        showPage("evaluation");
+
+        document
+            .getElementById("pageTitle")
+            .innerText =
+            "Resultado da auditoria";
+
+
+        toast(
+            "Auditoria concluída com sucesso."
+        );
+
+    },900);
+
+}
+
+
+/* =====================================================
+GERADOR DE AVALIAÇÃO
+===================================================== */
+
+function generateEvaluation(){
+
+    const adjustment =
+        Number(
+            String(
+                calibration.adjustment || 0
+            )
+            .replace(",",".")
+        );
+
+
+    const base = [
+
+        {
+            name:"Uniformidade",
+            max:2,
+            score:1.8,
+            description:
+                "Boa consistência visual de tamanho, formato e acabamento.",
+            tags:["TAMANHO","FORMATO","ACABAMENTO"]
+        },
+
+        {
+            name:"Cor e forneamento",
+            max:2,
+            score:1.7,
+            description:
+                "Coloração predominantemente adequada, com pequenas variações.",
+            tags:["COLORAÇÃO","FORNEAMENTO"]
+        },
+
+        {
+            name:"Volume e desenvolvimento",
+            max:2,
+            score:1.8,
+            description:
+                "Bom volume e desenvolvimento visual dos produtos.",
+            tags:["VOLUME","DESENVOLVIMENTO"]
+        },
+
+        {
+            name:"Organização e exposição",
+            max:1,
+            score:.9,
+            description:
+                "Exposição visualmente organizada e adequada.",
+            tags:["ORGANIZAÇÃO","EXPOSIÇÃO"]
+        },
+
+        {
+            name:"Aparência de recém-forneado",
+            max:1.5,
+            score:1.3,
+            description:
+                "Aspecto compatível com produto de aparência recente.",
+            tags:["ASPECTO","APARÊNCIA"]
+        },
+
+        {
+            name:"Defeitos visíveis",
+            max:1.5,
+            score:1.1,
+            description:
+                "Pequenas diferenças de acabamento identificadas.",
+            tags:["ACABAMENTO","PESTANA"]
+        }
+
+    ];
+
+
+    base.forEach(item=>{
+
+        item.score =
+            Math.max(
+                0,
+                Math.min(
+                    item.max,
+                    item.score + adjustment
+                )
+            );
+
+    });
+
+
+    const score =
+        Number(
+            base.reduce(
+                (sum,item)=>
+                    sum+item.score,
+                0
+            ).toFixed(1)
+        );
+
+
+    return {
+
+        score,
+
+        criteria:base,
+
+        nonConformities:[
+
+            "Pequena variação de coloração entre unidades.",
+
+            "Algumas unidades apresentam diferenças de acabamento.",
+
+            "Variações pontuais de formato e definição."
+
+        ],
+
+        positivePoints:[
+
+            "Boa uniformidade geral.",
+
+            "Volume e desenvolvimento adequados.",
+
+            "Boa organização da exposição.",
+
+            "Aspecto visual compatível com produto recente."
+
+        ],
+
+        diagnosis:
+            "A variação visual observada pode estar associada a diferenças de modelagem, fermentação ou forneamento. A fotografia não permite determinar isoladamente qual etapa originou a ocorrência.",
+
+        recommendations:[
+
+            "Reforçar o padrão de modelagem.",
+
+            "Acompanhar uniformidade do forneamento.",
+
+            "Verificar padrão de abertura de pestana.",
+
+            "Manter padrão de organização da exposição.",
+
+            "Acompanhar unidades com recorrência de defeitos."
+
+        ]
+
+    };
+
+}
+
+
+/* =====================================================
+RESULTADO
+===================================================== */
+
+function renderEvaluation(){
+
+    if(!currentAudit) return;
+
+    document
+        .getElementById("evaluationTitle")
+        .innerText =
+        `${currentAudit.storeName} • ${currentAudit.product}`;
+
+    document
+        .getElementById("evaluationDate")
+        .innerText =
+        formatDate(currentAudit.date);
+
+
+    document
+        .getElementById("evaluationSubtitle")
+        .innerText =
+        `${currentAudit.storeName} • ${currentAudit.product}`;
+
+
+    document
+        .getElementById("resultStore")
+        .innerText =
+        currentAudit.storeName;
+
+
+    document
+        .getElementById("resultProduct")
+        .innerText =
+        currentAudit.product;
+
+
+    document
+        .getElementById("resultDate")
+        .innerText =
+        formatDate(currentAudit.date);
+
+
+    document
+        .getElementById("resultId")
+        .innerText =
+        currentAudit.id;
+
+
+    document
+        .getElementById("resultScore")
+        .innerText =
+        currentAudit.score
+            .toFixed(1)
+            .replace(".",",");
+
+
+    const scoreStatus =
+        document
+            .getElementById("scoreStatus");
+
+
+    if(currentAudit.score >= 8){
+
+        scoreStatus.className=
+            "status ok";
+
+        scoreStatus.innerText=
+            "BOM DESEMPENHO";
+
+    }
+    else if(currentAudit.score >= 6){
+
+        scoreStatus.className=
+            "status warning";
+
+        scoreStatus.innerText=
+            "ATENÇÃO";
+
+    }
+    else{
+
+        scoreStatus.className=
+            "status danger";
+
+        scoreStatus.innerText=
+            "ABAIXO DO PADRÃO";
+
+    }
+
+
+    const criteria =
+        document
+            .getElementById("criteriaResult");
+
+    criteria.innerHTML="";
+
+
+    currentAudit.criteria.forEach(item=>{
+
+        const percentage =
+            (item.score/item.max)*100;
+
+        const row =
+            document.createElement("div");
+
+        row.className="criteria-row";
+
+        row.innerHTML=`
+
+            <div class="criteria-name">
+
+                ${item.name}
+
+                <small>
+                    Peso: ${formatNumber(item.max)}
+                </small>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    style="width:${percentage}%"
+                ></div>
+
+            </div>
+
+            <div class="criteria-score">
+
+                ${formatNumber(item.score)}
+                /
+                ${formatNumber(item.max)}
+
+            </div>
+        `;
+
+        criteria.appendChild(row);
+
+    });
+
+
+    const photosContainer =
+        document.getElementById("resultPhotos");
+
+    photosContainer.innerHTML="";
+
+
+    createReportPhoto(
+        photosContainer,
+        currentAudit.photos.morning,
+        "☀️ Foto da manhã"
+    );
+
+    createReportPhoto(
+        photosContainer,
+        currentAudit.photos.afternoon,
+        "🌤️ Foto da tarde"
+    );
+
+
+    fillList(
+        "nonConformities",
+        currentAudit.nonConformities
+    );
+
+    fillList(
+        "positivePoints",
+        currentAudit.positivePoints
+    );
+
+    fillList(
+        "recommendations",
+        currentAudit.recommendations
+    );
+
+
+    document
+        .getElementById("technicalDiagnosis")
+        .innerText =
+        currentAudit.diagnosis;
+
+
+    document
+        .getElementById("sendReportButton")
+        .innerText =
+        currentAudit.sends &&
+        currentAudit.sends.length
+        ? "📧 Enviar novamente"
+        : "📧 Enviar por e-mail";
+
+}
+
+
+function createReportPhoto(
+    container,
+    src,
+    caption
+){
+
+    const div =
+        document.createElement("div");
+
+    div.className="report-photo";
+
+    div.innerHTML=`
+
+        <img
+            src="${src}"
+            alt="${caption}"
+        >
+
+        <div class="report-photo-caption">
+            ${caption}
+        </div>
+    `;
+
+    container.appendChild(div);
+
+}
+
+
+function fillList(id,items){
+
+    const container =
+        document.getElementById(id);
+
+    container.innerHTML="";
+
+    items.forEach(item=>{
+
+        const li =
+            document.createElement("li");
+
+        li.innerText=item;
+
+        container.appendChild(li);
+
+    });
+
+}
+
+
+/* =====================================================
+HISTÓRICO
+===================================================== */
+
+function saveAudits(){
+
+    localStorage.setItem(
+        "qualipao_audits",
+        JSON.stringify(audits)
+    );
+
+}
+
+
+function renderHistory(){
+
+    const body =
+        document.getElementById("historyBody");
+
+    if(!body) return;
+
+    body.innerHTML="";
+
+    if(!audits.length){
+
+        body.innerHTML=`
+
+            <tr>
+
+                <td
+                    colspan="7"
+                    style="
+                    text-align:center;
+                    color:var(--muted);
+                    padding:30px;
+                    "
+                >
+                    Nenhuma auditoria realizada.
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    audits.forEach(audit=>{
+
+        const sends =
+            audit.sends || [];
+
+        const tr =
+            document.createElement("tr");
+
+        tr.innerHTML=`
+
+            <td>
+                <strong>${audit.id}</strong>
+            </td>
+
+            <td>
+                ${formatDate(audit.date)}
+            </td>
+
+            <td>
+                ${escapeHtml(audit.storeName)}
+            </td>
+
+            <td>
+                ${escapeHtml(audit.product)}
+            </td>
+
+            <td>
+
+                <span class="score-pill">
+                    ${formatNumber(audit.score)}
+                </span>
+
+            </td>
+
+            <td>
+
+                ${
+                    sends.length
+                    ?
+                    `<span class="status ok">
+                        ENVIADO
+                    </span>`
+                    :
+                    `<span class="status info">
+                        NÃO ENVIADO
+                    </span>`
+                }
+
+            </td>
+
+            <td>
+
+                <button
+                    class="btn btn-outline btn-small"
+                    onclick="openAudit('${audit.id}')"
+                >
+                    Ver
+                </button>
+
+            </td>
+
+        `;
+
+        body.appendChild(tr);
+
+    });
+
+}
+
+
+function openAudit(id){
+
+    const audit =
+        audits.find(
+            a=>a.id===id
+        );
+
+    if(!audit) return;
+
+    currentAudit=audit;
+
+    renderEvaluation();
+
+    showPage("evaluation");
+
+}
+
+
+/* =====================================================
+DASHBOARD
+===================================================== */
+
+function renderDashboard(){
+
+    const total =
+        audits.length;
+
+
+    const average =
+        total
+        ?
+        audits.reduce(
+            (sum,a)=>sum+a.score,
+            0
+        ) / total
+        :
+        0;
+
+
+    document
+        .getElementById("statAudits")
+        .innerText=total;
+
+
+    document
+        .getElementById("statAverage")
+        .innerText=
+        total
+        ?
+        average.toFixed(1).replace(".",",")
+        :
+        "—";
+
+
+    document
+        .getElementById("dashboardScore")
+        .innerText=
+        total
+        ?
+        average.toFixed(1).replace(".",",")
+        :
+        "—";
+
+
+    document
+        .getElementById("dashboardDescription")
+        .innerText=
+        total
+        ?
+        average>=8
+        ?
+        "Excelente desempenho geral"
+        :
+        average>=6
+        ?
+        "Atenção aos resultados"
+        :
+        "Necessário acompanhamento"
+        :
+        "Nenhuma auditoria realizada";
+
+
+    const container =
+        document
+            .getElementById("dashboardStores");
+
+    container.innerHTML="";
+
+
+    stores.forEach(store=>{
+
+        const storeAudits =
+            audits.filter(
+                a=>a.storeId===store.id
+            );
+
+
+        let status="PENDENTE";
+        let statusClass="danger";
+        let subtitle="Nenhuma auditoria";
+
+
+        if(storeAudits.length){
+
+            const latest =
+                storeAudits[0];
+
+            status="AVALIADA";
+
+            statusClass="ok";
+
+            subtitle=
+                `${latest.product} • ${formatDate(latest.date)}`;
+
+        }
+
+
+        const row =
+            document.createElement("div");
+
+        row.className="store-row";
+
+        row.innerHTML=`
+
+            <div class="store-info">
+
+                <div class="store-avatar">
+                    🏪
+                </div>
+
+                <div>
+
+                    <strong>
+                        ${escapeHtml(store.name)}
+                    </strong>
+
+                    <small>
+                        ${subtitle}
+                    </small>
+
+                </div>
+
+            </div>
+
+            <span class="status ${statusClass}">
+                ${status}
+            </span>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+/* =====================================================
+RANKING
+===================================================== */
+
+function renderRanking(){
+
+    const container =
+        document.getElementById("rankingList");
+
+    if(!container) return;
+
+    container.innerHTML="";
+
+
+    const ranking =
+        stores.map(store=>{
+
+            const storeAudits =
+                audits.filter(
+                    a=>a.storeId===store.id
+                );
+
+            const average =
+                storeAudits.length
+                ?
+                storeAudits.reduce(
+                    (sum,a)=>sum+a.score,
+                    0
+                ) / storeAudits.length
+                :
+                0;
+
+            return {
+
+                store,
+
+                average,
+
+                count:
+                    storeAudits.length
+
+            };
+
+        })
+        .sort(
+            (a,b)=>
+            b.average-a.average
+        );
+
+
+    ranking.forEach(
+        (item,index)=>{
+
+            const row =
+                document.createElement("div");
+
+            row.className="ranking-item";
+
+            row.innerHTML=`
+
+                <div class="rank">
+                    #${index+1}
+                </div>
+
+                <div class="rank-info">
+
+                    <strong>
+                        ${escapeHtml(item.store.name)}
+                    </strong>
+
+                    <small>
+                        ${item.count} auditoria(s)
+                    </small>
+
+                </div>
+
+                <div class="rank-score">
+
+                    ${
+                        item.count
+                        ?
+                        item.average
+                            .toFixed(1)
+                            .replace(".",",")
+                        :
+                        "—"
+                    }
+
+                </div>
+
+            `;
+
+            container.appendChild(row);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+CALIBRAÇÃO
+===================================================== */
+
+function saveCalibrationData(){
+
+    localStorage.setItem(
+        "qualipao_calibration",
+        JSON.stringify(calibration)
+    );
+
+}
+
+
+function saveCalibration(){
+
+    const minimum =
+        Number(
+            document
+                .getElementById("minimumScore")
+                .value
+                .replace(",",".")
+        );
+
+
+    const adjustment =
+        Number(
+            document
+                .getElementById("calibrationAdjustment")
+                .value
+                .replace(",",".")
+        );
+
+
+    calibration.minimumScore =
+        minimum || 8;
+
+    calibration.adjustment =
+        adjustment || 0;
+
+    calibration.lastCalibration =
+        new Date().toLocaleDateString("pt-BR");
+
+
+    saveCalibrationData();
+
+    updateCalibrationUI();
+
+    toast(
+        "Calibração atualizada."
+    );
+
+}
+
+
+function updateCalibrationUI(){
+
+    if(!calibration) return;
+
+    document
+        .getElementById("minimumScore")
+        .value =
+        String(
+            calibration.minimumScore
+        ).replace(".",",");
+
+
+    document
+        .getElementById("calibrationAdjustment")
+        .value =
+        String(
+            calibration.adjustment
+        ).replace(".",",");
+
+
+    document
+        .getElementById("calibrationDate")
+        .innerText =
+        calibration.lastCalibration;
+
+
+    document
+        .getElementById("calibrationDeviation")
+        .innerText =
+        String(
+            calibration.deviation || 0
+        ).replace(".",",");
+
+}
+
+
+/* =====================================================
+RELATÓRIO / PDF
+===================================================== */
+
+function viewReport(){
+
+    if(!currentAudit){
+
+        toast("Nenhuma auditoria selecionada.");
+
+        return;
+
+    }
+
+
+    const popup =
+        window.open(
+            "",
+            "_blank"
+        );
+
+
+    if(!popup){
+
+        toast(
+            "Permita pop-ups para visualizar o relatório."
+        );
+
+        return;
+
+    }
+
+
+    const criteriaHTML =
+        currentAudit.criteria
+            .map(
+                item=>`
+
+                    <tr>
+
+                        <td>
+                            ${item.name}
+                        </td>
+
+                        <td>
+                            ${formatNumber(item.score)}
+                            /
+                            ${formatNumber(item.max)}
+                        </td>
+
+                    </tr>
+                `
+            )
+            .join("");
+
+
+    popup.document.write(`
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+QualiPão — ${escapeHtml(currentAudit.storeName)}
+</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    color:#222;
+    max-width:900px;
+    margin:40px auto;
+    padding:20px;
+}
+
+h1{
+    color:#d94b2b;
+}
+
+.meta{
+    background:#f5f6f7;
+    padding:15px;
+    border-radius:10px;
+}
+
+.score{
+    font-size:48px;
+    font-weight:bold;
+    color:#d94b2b;
+    margin:20px 0;
+}
+
+.photos{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.photos img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+td,th{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+.section{
+    margin-top:30px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+QualiPão
+</h1>
+
+<h2>
+Relatório de Auditoria
+</h2>
+
+<div class="meta">
+
+<strong>
+Loja:
+</strong>
+${escapeHtml(currentAudit.storeName)}
+
+<br><br>
+
+<strong>
+Produto:
+</strong>
+${escapeHtml(currentAudit.product)}
+
+<br><br>
+
+<strong>
+Data:
+</strong>
+${formatDate(currentAudit.date)}
+
+<br><br>
+
+<strong>
+ID:
+</strong>
+${currentAudit.id}
+
+</div>
+
+<div class="score">
+${formatNumber(currentAudit.score)} / 10
+</div>
+
+<h2>
+Evidências fotográficas
+</h2>
+
+<div class="photos">
+
+<div>
+<img src="${currentAudit.photos.morning}">
+<p>
+Foto da manhã
+</p>
+</div>
+
+<div>
+<img src="${currentAudit.photos.afternoon}">
+<p>
+Foto da tarde
+</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>
+Critérios
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Critério
+</th>
+
+<th>
+Resultado
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+${criteriaHTML}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="section">
+
+<h2>
+Principais não conformidades
+</h2>
+
+<ul>
+
+${currentAudit.nonConformities
+    .map(
+        x=>`<li>${escapeHtml(x)}</li>`
+    )
+    .join("")}
+
+</ul>
+
+</div>
+
+
+<div class="section">
+
+<h2>
+Pontos positivos
+</h2>
+
+<ul>
+
+${currentAudit.positivePoints
+    .map(
+        x=>`<li>${escapeHtml(x)}</li>`
+    )
+    .join("")}
+
+</ul>
+
+</div>
+
+
+<div class="section">
+
+<h2>
+Diagnóstico técnico
+</h2>
+
+<p>
+${escapeHtml(currentAudit.diagnosis)}
+</p>
+
+</div>
+
+
+<div class="section">
+
+<h2>
+Recomendações
+</h2>
+
+<ul>
+
+${currentAudit.recommendations
+    .map(
+        x=>`<li>${escapeHtml(x)}</li>`
+    )
+    .join("")}
+
+</ul>
+
+</div>
+
+
+<script>
+
+window.onload=function(){
+
+    setTimeout(
+        ()=>window.print(),
+        500
+    );
+
+};
+
+<\/script>
+
+</body>
+
+</html>
+
+    `);
+
+    popup.document.close();
+
+}
+
+
+/*
+    PDF REAL
+
+    O jsPDF é usado aqui no frontend
+    apenas para demonstrar a geração.
+
+    Em produção:
+
+    backend deve gerar ou armazenar
+    o PDF e disponibilizar o arquivo
+    para o serviço de e-mail.
+
+*/
+
+async function downloadPDF(){
+
+    if(!currentAudit){
+
+        toast("Nenhuma auditoria selecionada.");
+
+        return;
+
+    }
+
+
+    if(
+        !window.jspdf ||
+        !window.jspdf.jsPDF
+    ){
+
+        toast(
+            "Biblioteca de PDF não carregada."
+        );
+
+        return;
+
+    }
+
+
+    toast("Gerando PDF...");
+
+
+    const {
+        jsPDF
+    } =
+        window.jspdf;
+
+
+    const pdf =
+        new jsPDF({
+            orientation:"portrait",
+            unit:"mm",
+            format:"a4"
+        });
+
+
+    let y=18;
+
+
+    pdf.setFontSize(20);
+
+    pdf.setTextColor(217,75,43);
+
+    pdf.text(
+        "QualiPão",
+        15,
+        y
+    );
+
+
+    y+=10;
+
+    pdf.setTextColor(30,40,50);
+
+    pdf.setFontSize(15);
+
+    pdf.text(
+        "Relatório de Auditoria",
+        15,
+        y
+    );
+
+
+    y+=12;
+
+    pdf.setFontSize(10);
+
+    pdf.text(
+        `Loja: ${currentAudit.storeName}`,
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.text(
+        `Produto: ${currentAudit.product}`,
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.text(
+        `Data: ${formatDate(currentAudit.date)}`,
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.text(
+        `ID: ${currentAudit.id}`,
+        15,
+        y
+    );
+
+
+    y+=12;
+
+    pdf.setFontSize(28);
+
+    pdf.setTextColor(217,75,43);
+
+    pdf.text(
+        `${formatNumber(currentAudit.score)} / 10`,
+        15,
+        y
+    );
+
+
+    y+=12;
+
+
+    try{
+
+        const morning =
+            await imageToDataURL(
+                currentAudit.photos.morning
+            );
+
+        const afternoon =
+            await imageToDataURL(
+                currentAudit.photos.afternoon
+            );
+
+
+        pdf.setFontSize(12);
+
+        pdf.setTextColor(30,40,50);
+
+        pdf.text(
+            "Evidências fotográficas",
+            15,
+            y
+        );
+
+        y+=5;
+
+
+        pdf.addImage(
+            morning,
+            "JPEG",
+            15,
+            y,
+            85,
+            65
+        );
+
+
+        pdf.addImage(
+            afternoon,
+            "JPEG",
+            110,
+            y,
+            85,
+            65
+        );
+
+
+        y+=73;
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Não foi possível inserir uma das fotos."
+        );
+
+    }
+
+
+    pdf.setFontSize(12);
+
+    pdf.setTextColor(30,40,50);
+
+    pdf.text(
+        "Critérios",
+        15,
+        y
+    );
+
+    y+=7;
+
+    pdf.setFontSize(9);
+
+
+    currentAudit.criteria.forEach(item=>{
+
+        pdf.text(
+            `${item.name}: ${formatNumber(item.score)} / ${formatNumber(item.max)}`,
+            18,
+            y
+        );
+
+        y+=5;
+
+    });
+
+
+    y+=5;
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Principais não conformidades",
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.setFontSize(9);
+
+
+    currentAudit.nonConformities
+        .forEach(item=>{
+
+            const lines =
+                pdf.splitTextToSize(
+                    "• "+item,
+                    175
+                );
+
+            pdf.text(
+                lines,
+                18,
+                y
+            );
+
+            y+=
+                lines.length*4.5;
+
+        });
+
+
+    y+=5;
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Pontos positivos",
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.setFontSize(9);
+
+
+    currentAudit.positivePoints
+        .forEach(item=>{
+
+            const lines =
+                pdf.splitTextToSize(
+                    "• "+item,
+                    175
+                );
+
+            pdf.text(
+                lines,
+                18,
+                y
+            );
+
+            y+=
+                lines.length*4.5;
+
+        });
+
+
+    y+=5;
+
+
+    if(y>260){
+
+        pdf.addPage();
+
+        y=20;
+
+    }
+
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Diagnóstico técnico",
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.setFontSize(9);
+
+
+    const diagnosis =
+        pdf.splitTextToSize(
+            currentAudit.diagnosis,
+            175
+        );
+
+
+    pdf.text(
+        diagnosis,
+        18,
+        y
+    );
+
+
+    y+=
+        diagnosis.length*4.5+8;
+
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Recomendações",
+        15,
+        y
+    );
+
+    y+=6;
+
+    pdf.setFontSize(9);
+
+
+    currentAudit.recommendations
+        .forEach(item=>{
+
+            const lines =
+                pdf.splitTextToSize(
+                    "• "+item,
+                    175
+                );
+
+            pdf.text(
+                lines,
+                18,
+                y
+            );
+
+            y+=
+                lines.length*4.5;
+
+        });
+
+
+    const filename =
+        `QualiPao_${slugify(currentAudit.storeName)}_${slugify(currentAudit.product)}_${currentAudit.date}.pdf`;
+
+
+    pdf.save(filename);
+
+    toast("PDF gerado com sucesso.");
+
+}
+
+
+/* =====================================================
+SEND MODAL
+===================================================== */
+
+function openSendModal(){
+
+    if(!currentAudit){
+
+        toast(
+            "Nenhuma auditoria selecionada."
+        );
+
+        return;
+
+    }
+
+
+    const store =
+        stores.find(
+            s=>s.id===currentAudit.storeId
+        );
+
+
+    if(!store){
+
+        toast(
+            "Loja da auditoria não encontrada."
+        );
+
+        return;
+
+    }
+
+
+    const recipients =
+        store.responsibles
+            .filter(r=>r.active);
+
+
+    const content =
+        document.getElementById(
+            "sendModalContent"
+        );
+
+
+    if(!recipients.length){
+
+        content.innerHTML=`
+
+            <div style="
+                padding:15px;
+                background:var(--warning-bg);
+                color:#8b6515;
+                border-radius:10px;
+                font-size:11px;
+                line-height:1.6;
+            ">
+
+                <strong>
+                    Nenhum responsável cadastrado.
+                </strong>
+
+                <br><br>
+
+                Cadastre pelo menos um responsável
+                ativo para esta loja antes de enviar
+                o relatório.
+
+            </div>
+
+        `;
+
+        document
+            .querySelector("#sendModal .modal-footer")
+            .style.display="none";
+
+    }
+    else{
+
+        content.innerHTML=`
+
+            <p style="
+                font-size:11px;
+                line-height:1.6;
+                color:var(--muted);
+            ">
+
+                Enviar relatório da
+
+                <strong>
+                    ${escapeHtml(currentAudit.storeName)}
+                </strong>
+
+                para
+
+                <strong>
+                    ${recipients.length}
+                    destinatário(s)
+                </strong>?
+
+            </p>
+
+            <div
+                style="
+                margin-top:15px;
+                display:flex;
+                flex-direction:column;
+                gap:8px;
+                "
+            >
+
+            ${
+                recipients
+                .map(
+                    r=>`
+
+                        <div style="
+                            padding:11px;
+                            background:#fafbfc;
+                            border:1px solid var(--border);
+                            border-radius:10px;
+                        ">
+
+                            <strong style="
+                                display:block;
+                                font-size:10px;
+                            ">
+                                ✓ ${escapeHtml(r.name)}
+                            </strong>
+
+                            <span style="
+                                display:block;
+                                margin-top:3px;
+                                color:var(--muted);
+                                font-size:9px;
+                            ">
+                                ${escapeHtml(r.role)}
+                                •
+                                ${escapeHtml(r.email)}
+                            </span>
+
+                        </div>
+
+                    `
+                )
+                .join("")
+            }
+
+            </div>
+
+            <div style="
+                margin-top:15px;
+                padding:12px;
+                background:var(--blue-bg);
+                border-radius:10px;
+                font-size:9px;
+                color:#53719a;
+                line-height:1.6;
+            ">
+
+                <strong>
+                    Assunto:
+                </strong>
+
+                <br>
+
+                QualiPão — Auditoria
+                ${escapeHtml(currentAudit.storeName)}
+                —
+                ${escapeHtml(currentAudit.product)}
+                —
+                ${formatDate(currentAudit.date)}
+
+            </div>
+
+        `;
+
+        document
+            .querySelector("#sendModal .modal-footer")
+            .style.display="flex";
+
+    }
+
+
+    document
+        .getElementById("sendModal")
+        .classList.add("show");
+
+}
+
+
+/* =====================================================
+ENVIO
+===================================================== */
+
+async function sendReport(){
+
+    if(!currentAudit){
+
+        return;
+
+    }
+
+
+    const store =
+        stores.find(
+            s=>s.id===currentAudit.storeId
+        );
+
+
+    if(!store) return;
+
+
+    const recipients =
+        store.responsibles
+            .filter(r=>r.active);
+
+
+    if(!recipients.length){
+
+        toast(
+            "Não existem destinatários ativos."
+        );
+
+        return;
+
+    }
+
+
+    closeModal("sendModal");
+
+
+    toast(
+        "Preparando envio do relatório..."
+    );
+
+
+    /*
+        =================================================
+        INTEGRAÇÃO REAL
+        =================================================
+
+        Em produção:
+
+        const response = await fetch(
+            `${API_BASE_URL}/reports/send`,
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":
+                    "application/json"
+                },
+
+                body:JSON.stringify({
+                    auditId:currentAudit.id
+                })
+            }
+        );
+
+        O backend deve:
+
+        1. recuperar auditoria
+        2. gerar/recuperar PDF
+        3. recuperar responsáveis
+        4. enviar e-mail
+        5. registrar envio
+        6. devolver status
+
+        Nenhuma credencial deve ficar aqui.
+
+    */
+
+
+    /*
+        MODO DEMONSTRAÇÃO
+
+        Simula o retorno do servidor.
+    */
+
+    setTimeout(()=>{
+
+        const now =
+            new Date();
+
+        recipients.forEach(
+            recipient=>{
+
+                currentAudit.sends =
+                    currentAudit.sends || [];
+
+                currentAudit.sends.push({
+
+                    recipientId:
+                        recipient.id,
+
+                    name:
+                        recipient.name,
+
+                    email:
+                        recipient.email,
+
+                    date:
+                        now.toLocaleDateString("pt-BR"),
+
+                    time:
+                        now.toLocaleTimeString(
+                            "pt-BR",
+                            {
+                                hour:"2-digit",
+                                minute:"2-digit"
+                            }
+                        ),
+
+                    status:
+                        "Enviado",
+
+                    error:null
+
+                });
+
+            }
+        );
+
+
+        /*
+            Registra localmente.
+
+            Quando o backend estiver conectado,
+            essa gravação será substituída pelo
+            registro no banco.
+        */
+
+        const index =
+            audits.findIndex(
+                a=>
+                a.id===currentAudit.id
+            );
+
+        if(index!==-1){
+
+            audits[index]=currentAudit;
+
+        }
+
+
+        saveAudits();
+
+        renderHistory();
+
+
+        document
+            .getElementById("sendReportButton")
+            .innerText =
+            "✓ Relatório enviado";
+
+
+        toast(
+            `Relatório enviado para ${recipients.length} destinatário(s).`
+        );
+
+    },1000);
+
+}
+
+
+/* =====================================================
+MODAL
+===================================================== */
+
+function closeModal(id){
+
+    document
+        .getElementById(id)
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+PDF IMAGE
+===================================================== */
+
+function imageToDataURL(src){
+
+    return new Promise(
+        (resolve,reject)=>{
+
+            const img =
+                new Image();
+
+            img.crossOrigin="anonymous";
+
+            img.onload=function(){
+
+                const canvas =
+                    document.createElement("canvas");
+
+                const maxWidth=1200;
+
+                const scale =
+                    Math.min(
+                        1,
+                        maxWidth/img.width
+                    );
+
+                canvas.width =
+                    img.width*scale;
+
+                canvas.height =
+                    img.height*scale;
+
+                const ctx =
+                    canvas.getContext("2d");
+
+                ctx.drawImage(
+                    img,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                resolve(
+                    canvas.toDataURL(
+                        "image/jpeg",
+                        .82
+                    )
+                );
+
+            };
+
+            img.onerror=reject;
+
+            img.src=src;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+UTILS
+===================================================== */
+
+function generateAuditId(){
+
+    const number =
+        1000 + audits.length + 1;
+
+    return `AUD-2026-${number}`;
+
+}
+
+
+function formatDate(date){
+
+    if(!date) return "—";
+
+    const parts =
+        date.split("-");
+
+    if(parts.length!==3){
+
+        return date;
+
+    }
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+}
+
+
+function formatNumber(value){
+
+    return Number(value)
+        .toFixed(1)
+        .replace(".",",");
+
+}
+
+
+function slugify(text){
+
+    return String(text)
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .replace(
+            /[^a-zA-Z0-9]+/g,
+            "-"
+        )
+        .replace(
+            /^-+|-+$/g,
+            "");
+
+}
+
+
+function escapeHtml(text){
+
+    return String(text)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function toast(message){
+
+    const element =
+        document.getElementById("toast");
+
+    element.innerText=
+        message;
+
+    element.classList.add("show");
+
+    clearTimeout(
+        toastTimer
+    );
+
+    toastTimer =
+        setTimeout(()=>{
+
+            element.classList.remove("show");
+
+        },3200);
+
+}
+
+</script>
+
+</body>
+</html>
